@@ -1,0 +1,1462 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rolias Ladislas SITON — Portfolio</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+
+  <style>
+/* ══════════════════════════════════════════════
+   CSS CUSTOM PROPERTIES — THÈME VERT MILITAIRE
+══════════════════════════════════════════════ */
+:root {
+  --bg-deep:       #0a0f0a;
+  --bg-card:       #0d150d;
+  --bg-card2:      #101a10;
+  --accent:        #2d6a2d;
+  --accent-light:  #4caf50;
+  --accent-glow:   rgba(76, 175, 80, 0.30);
+  --text-main:     #8aaa8a;
+  --text-bright:   #c8e6c8;
+  --text-muted:    #5a7a5a;
+  --border:        rgba(76, 175, 80, 0.18);
+  --radius-sm:     8px;
+  --radius-md:     16px;
+  --radius-lg:     24px;
+  --radius-xl:     40px;
+  --font-title:    'Syne', sans-serif;
+  --font-body:     'DM Sans', sans-serif;
+  --transition:    0.3s cubic-bezier(.4,0,.2,1);
+  --nav-h:         70px;
+}
+
+/* ══════════════════════════════════════════════
+   RESET & BASE
+══════════════════════════════════════════════ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body {
+  background: var(--bg-deep);
+  color: var(--text-main);
+  font-family: var(--font-body);
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+a { color: inherit; text-decoration: none; }
+img { display: block; max-width: 100%; }
+ul { list-style: none; }
+
+/* ══════════════════════════════════════════════
+   GRAIN OVERLAY
+══════════════════════════════════════════════ */
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.4;
+}
+
+/* ══════════════════════════════════════════════
+   SCROLLBAR
+══════════════════════════════════════════════ */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-deep); }
+::-webkit-scrollbar-thumb { background: var(--accent-light); border-radius: 3px; }
+
+/* ══════════════════════════════════════════════
+   UTILITY
+══════════════════════════════════════════════ */
+.container { max-width: 1100px; margin: 0 auto; padding: 0 2rem; }
+
+.section-tag {
+  display: inline-block;
+  font-family: var(--font-title);
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  color: var(--accent-light);
+  border: 1px solid var(--border);
+  background: rgba(76,175,80,.08);
+  padding: .3rem .9rem;
+  border-radius: 99px;
+  margin-bottom: 1rem;
+}
+
+.section-title {
+  font-family: var(--font-title);
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  font-weight: 800;
+  color: var(--text-bright);
+  line-height: 1.2;
+  margin-bottom: 1rem;
+}
+
+.section-subtitle {
+  color: var(--text-muted);
+  font-size: 1rem;
+  max-width: 520px;
+}
+
+.section-header { margin-bottom: 3.5rem; }
+
+.section-divider {
+  width: 60px; height: 3px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-light));
+  border-radius: 2px;
+  margin: 1rem 0 2rem;
+}
+
+/* ══════════════════════════════════════════════
+   REVEAL ANIMATION
+══════════════════════════════════════════════ */
+.reveal {
+  opacity: 0;
+  transform: translateY(36px);
+  transition: opacity .7s ease, transform .7s ease;
+}
+.reveal.visible { opacity: 1; transform: none; }
+.reveal-delay-1 { transition-delay: .1s; }
+.reveal-delay-2 { transition-delay: .2s; }
+.reveal-delay-3 { transition-delay: .3s; }
+.reveal-delay-4 { transition-delay: .4s; }
+
+/* ══════════════════════════════════════════════
+   NAV
+══════════════════════════════════════════════ */
+#navbar {
+  position: fixed; top: 0; left: 0; right: 0;
+  z-index: 1000;
+  height: var(--nav-h);
+  display: flex; align-items: center;
+  transition: background var(--transition), backdrop-filter var(--transition), border-color var(--transition);
+  border-bottom: 1px solid transparent;
+}
+#navbar.scrolled {
+  background: rgba(10,15,10,.88);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-color: var(--border);
+}
+.nav-inner {
+  width: 100%; max-width: 1100px; margin: 0 auto;
+  padding: 0 2rem;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.nav-logo {
+  font-family: var(--font-title);
+  font-weight: 800; font-size: 1.15rem;
+  color: var(--text-bright); letter-spacing: -.01em;
+}
+.nav-logo span { color: var(--accent-light); }
+
+.nav-links { display: flex; gap: 2rem; align-items: center; }
+.nav-links a {
+  font-size: .9rem; font-weight: 500;
+  color: var(--text-muted);
+  transition: color var(--transition);
+  position: relative;
+}
+.nav-links a::after {
+  content: '';
+  position: absolute; bottom: -4px; left: 0; right: 100%;
+  height: 1px; background: var(--accent-light);
+  transition: right var(--transition);
+}
+.nav-links a:hover { color: var(--text-bright); }
+.nav-links a:hover::after { right: 0; }
+
+.nav-cta {
+  background: var(--accent) !important;
+  color: var(--text-bright) !important;
+  padding: .45rem 1.2rem;
+  border-radius: 99px;
+  font-weight: 600 !important;
+}
+.nav-cta::after { display: none !important; }
+.nav-cta:hover { background: var(--accent-light) !important; color: #fff !important; }
+
+/* Hamburger */
+.hamburger {
+  display: none;
+  flex-direction: column; gap: 5px;
+  cursor: pointer; padding: .4rem;
+  background: none; border: none;
+}
+.hamburger span {
+  display: block; width: 26px; height: 2px;
+  background: var(--text-bright); border-radius: 2px;
+  transition: transform var(--transition), opacity var(--transition);
+}
+.hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.hamburger.open span:nth-child(2) { opacity: 0; }
+.hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* Mobile menu */
+.mobile-menu {
+  display: none;
+  position: fixed;
+  top: var(--nav-h); left: 0; right: 0;
+  background: rgba(10,15,10,.97);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  padding: 1.5rem 2rem 2rem;
+  z-index: 999;
+  border-bottom: 1px solid var(--border);
+  flex-direction: column; gap: 1rem;
+}
+.mobile-menu.open { display: flex; }
+.mobile-menu a {
+  font-size: 1.1rem; font-weight: 500;
+  color: var(--text-muted);
+  padding: .5rem 0;
+  border-bottom: 1px solid var(--border);
+  transition: color var(--transition);
+}
+.mobile-menu a:hover { color: var(--accent-light); }
+
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
+}
+
+/* ══════════════════════════════════════════════
+   HERO
+══════════════════════════════════════════════ */
+#hero {
+  min-height: 100vh;
+  display: flex; align-items: center;
+  padding: calc(var(--nav-h) + 4rem) 0 5rem;
+  position: relative;
+  overflow: hidden;
+}
+#hero::before {
+  content: '';
+  position: absolute;
+  width: 650px; height: 650px;
+  background: radial-gradient(circle, rgba(76,175,80,.18) 0%, transparent 70%);
+  top: -120px; right: -220px;
+  pointer-events: none;
+  animation: pulse 7s ease-in-out infinite;
+}
+#hero::after {
+  content: '';
+  position: absolute;
+  width: 420px; height: 420px;
+  background: radial-gradient(circle, rgba(76,175,80,.1) 0%, transparent 70%);
+  bottom: 0; left: -120px;
+  pointer-events: none;
+  animation: pulse 9s ease-in-out infinite reverse;
+}
+@keyframes pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.12); opacity: .6; }
+}
+.hero-inner { position: relative; z-index: 1; }
+
+.hero-tag {
+  display: inline-flex; align-items: center; gap: .5rem;
+  font-size: .8rem; font-weight: 600; letter-spacing: .1em;
+  text-transform: uppercase; color: var(--accent-light);
+  margin-bottom: 1.5rem;
+  opacity: 0; animation: fadeUp .8s .2s forwards;
+}
+.hero-tag::before {
+  content: '';
+  display: inline-block; width: 8px; height: 8px;
+  background: var(--accent-light); border-radius: 50%;
+  animation: blink 1.4s ease-in-out infinite;
+}
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:.25} }
+
+.hero-name {
+  font-family: var(--font-title);
+  font-size: clamp(2.8rem, 8vw, 5.5rem);
+  font-weight: 800;
+  color: var(--text-bright);
+  line-height: 1.05;
+  letter-spacing: -.02em;
+  margin-bottom: .5rem;
+  opacity: 0; animation: fadeUp .8s .35s forwards;
+}
+.hero-name span { color: var(--accent-light); }
+
+.hero-typing-wrap {
+  font-family: var(--font-title);
+  font-size: clamp(1.1rem, 3vw, 1.6rem);
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-bottom: 1.8rem;
+  min-height: 2.2rem;
+  opacity: 0; animation: fadeUp .8s .5s forwards;
+}
+.hero-typing-wrap .cursor {
+  display: inline-block;
+  width: 2px; height: 1.1em;
+  background: var(--accent-light);
+  vertical-align: middle;
+  margin-left: 2px;
+  animation: blink 0.9s step-end infinite;
+}
+
+.hero-bio {
+  font-size: 1rem; color: var(--text-muted);
+  max-width: 520px; line-height: 1.8;
+  margin-bottom: 2.5rem;
+  opacity: 0; animation: fadeUp .8s .65s forwards;
+}
+
+.hero-btns {
+  display: flex; gap: 1rem; flex-wrap: wrap;
+  opacity: 0; animation: fadeUp .8s .8s forwards;
+}
+
+.btn-primary {
+  display: inline-flex; align-items: center; gap: .5rem;
+  background: var(--accent);
+  color: var(--text-bright);
+  padding: .75rem 1.8rem;
+  border-radius: 99px;
+  font-weight: 600; font-size: .95rem;
+  transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
+}
+.btn-primary:hover {
+  background: var(--accent-light);
+  color: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px var(--accent-glow);
+}
+
+.btn-secondary {
+  display: inline-flex; align-items: center; gap: .5rem;
+  background: transparent;
+  color: var(--text-bright);
+  padding: .75rem 1.8rem;
+  border-radius: 99px;
+  font-weight: 600; font-size: .95rem;
+  border: 1px solid var(--border);
+  transition: border-color var(--transition), background var(--transition), transform var(--transition);
+}
+.btn-secondary:hover {
+  border-color: var(--accent-light);
+  background: rgba(76,175,80,.08);
+  transform: translateY(-2px);
+}
+
+.scroll-hint {
+  position: absolute; bottom: 2rem; left: 50%;
+  transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: .4rem;
+  font-size: .7rem; letter-spacing: .1em; text-transform: uppercase;
+  color: var(--text-muted); opacity: .5;
+}
+.scroll-hint-line {
+  width: 1px; height: 40px;
+  background: linear-gradient(to bottom, var(--accent-light), transparent);
+  animation: scrollLine 1.6s ease-in-out infinite;
+}
+@keyframes scrollLine { 0%{height:0;opacity:1} 100%{height:40px;opacity:0} }
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* ══════════════════════════════════════════════
+   À PROPOS
+══════════════════════════════════════════════ */
+#apropos {
+  padding: 6rem 0;
+  background: linear-gradient(to bottom, var(--bg-deep), var(--bg-card));
+}
+.apropos-grid {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 4rem;
+  align-items: center;
+}
+.apropos-photo-wrap {
+  position: relative;
+  width: 240px; margin: 0 auto;
+}
+.apropos-photo-wrap::before {
+  content: '';
+  position: absolute; inset: -10px;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, var(--accent), var(--accent-light), transparent 60%);
+  animation: spin 7s linear infinite;
+  z-index: 0;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.apropos-photo-wrap::after {
+  content: '';
+  position: absolute; inset: -4px;
+  border-radius: 50%;
+  background: var(--bg-deep);
+  z-index: 1;
+}
+.apropos-photo {
+  width: 220px; height: 220px;
+  border-radius: 50%;
+  object-fit: cover;
+  position: relative; z-index: 2;
+  border: 3px solid var(--bg-card);
+}
+.apropos-photo-fallback {
+  width: 220px; height: 220px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent), var(--accent-light));
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-title);
+  font-size: 3rem; font-weight: 800;
+  color: #fff;
+  position: relative; z-index: 2;
+  border: 3px solid var(--bg-card);
+}
+.apropos-text .section-subtitle {
+  max-width: 100%;
+  margin-bottom: 2rem;
+  font-size: 1.05rem;
+  line-height: 1.9;
+}
+.apropos-info-list {
+  display: flex; flex-direction: column; gap: .6rem;
+  margin-bottom: 2rem;
+}
+.apropos-info-item {
+  display: flex; gap: 1rem; align-items: baseline;
+  font-size: .9rem;
+}
+.info-label {
+  font-family: var(--font-title);
+  font-weight: 700; font-size: .75rem;
+  letter-spacing: .08em; text-transform: uppercase;
+  color: var(--accent-light);
+  min-width: 100px;
+}
+.info-value { color: var(--text-muted); }
+
+.stats-row {
+  display: flex; gap: 2rem; flex-wrap: wrap;
+  margin-top: 2rem;
+}
+.stat-card {
+  background: var(--bg-card2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 1.2rem 1.8rem;
+  text-align: center;
+  flex: 1; min-width: 100px;
+  transition: border-color var(--transition), transform var(--transition);
+}
+.stat-card:hover { border-color: var(--accent-light); transform: translateY(-3px); }
+.stat-number {
+  font-family: var(--font-title);
+  font-size: 2rem; font-weight: 800;
+  color: var(--accent-light);
+  display: block;
+}
+.stat-label { font-size: .78rem; color: var(--text-muted); margin-top: .2rem; }
+
+@media (max-width: 768px) {
+  .apropos-grid { grid-template-columns: 1fr; text-align: center; }
+  .apropos-info-item { justify-content: center; }
+  .stats-row { justify-content: center; }
+}
+
+/* ══════════════════════════════════════════════
+   COMPÉTENCES
+══════════════════════════════════════════════ */
+#competences { padding: 6rem 0; background: var(--bg-card); }
+.competences-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.5rem;
+}
+.competence-card {
+  background: var(--bg-card2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 1.8rem;
+  transition: border-color var(--transition), transform var(--transition), box-shadow var(--transition);
+  position: relative; overflow: hidden;
+}
+.competence-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-light));
+  transform: scaleX(0); transform-origin: left;
+  transition: transform var(--transition);
+}
+.competence-card:hover {
+  border-color: var(--accent-light);
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px var(--accent-glow);
+}
+.competence-card:hover::before { transform: scaleX(1); }
+.comp-icon { font-size: 2rem; margin-bottom: 1rem; }
+.comp-title {
+  font-family: var(--font-title); font-weight: 700; font-size: 1rem;
+  color: var(--text-bright); margin-bottom: .5rem;
+}
+.comp-desc { font-size: .85rem; color: var(--text-muted); line-height: 1.6; }
+
+/* ══════════════════════════════════════════════
+   DIPLÔMES
+══════════════════════════════════════════════ */
+#diplomes { padding: 6rem 0; background: var(--bg-deep); }
+.timeline { position: relative; padding-left: 2rem; }
+.timeline::before {
+  content: '';
+  position: absolute; left: 0; top: 0; bottom: 0;
+  width: 2px;
+  background: linear-gradient(to bottom, var(--accent), var(--accent-light), transparent);
+}
+.timeline-item {
+  position: relative;
+  padding: 0 0 2.5rem 2rem;
+}
+.timeline-item::before {
+  content: '';
+  position: absolute; left: -1.55rem; top: .25rem;
+  width: 12px; height: 12px;
+  border-radius: 50%;
+  background: var(--accent-light);
+  border: 2px solid var(--accent);
+  box-shadow: 0 0 12px var(--accent-glow);
+}
+.timeline-year {
+  font-family: var(--font-title); font-size: .75rem;
+  font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+  color: var(--accent-light); margin-bottom: .35rem;
+}
+.timeline-title {
+  font-family: var(--font-title); font-size: 1.05rem;
+  font-weight: 700; color: var(--text-bright); margin-bottom: .25rem;
+}
+.timeline-sub { font-size: .88rem; color: var(--text-muted); }
+
+/* ══════════════════════════════════════════════
+   LANGUES
+══════════════════════════════════════════════ */
+#langues { padding: 6rem 0; background: var(--bg-card); }
+.langues-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+}
+.langue-card {
+  background: var(--bg-card2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 2rem;
+  transition: border-color var(--transition), transform var(--transition);
+}
+.langue-card:hover { border-color: var(--accent-light); transform: translateY(-3px); }
+.langue-head {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 1rem;
+}
+.langue-name {
+  font-family: var(--font-title); font-weight: 700; font-size: 1.05rem;
+  color: var(--text-bright);
+}
+.langue-pct {
+  font-family: var(--font-title); font-weight: 800; font-size: 1.3rem;
+  color: var(--accent-light);
+}
+.langue-bar-bg {
+  height: 6px; border-radius: 99px;
+  background: rgba(76,175,80,.12); overflow: hidden;
+}
+.langue-bar-fill {
+  height: 100%; border-radius: 99px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-light));
+  width: 0;
+  transition: width 1.2s cubic-bezier(.4,0,.2,1);
+}
+.langue-flag { font-size: 1.5rem; margin-bottom: .8rem; }
+
+/* ══════════════════════════════════════════════
+   INTÉRÊTS
+══════════════════════════════════════════════ */
+#interets { padding: 6rem 0; background: var(--bg-deep); }
+.interets-grid { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+.interet-card {
+  background: var(--bg-card2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem 2.5rem;
+  display: flex; align-items: center; gap: 1rem;
+  transition: border-color var(--transition), transform var(--transition), box-shadow var(--transition);
+  cursor: default;
+}
+.interet-card:hover {
+  border-color: var(--accent-light);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 28px var(--accent-glow);
+}
+.interet-icon { font-size: 2rem; }
+.interet-label { font-family: var(--font-title); font-weight: 700; color: var(--text-bright); }
+
+/* ══════════════════════════════════════════════
+   PROJETS
+══════════════════════════════════════════════ */
+#projets { padding: 6rem 0; background: var(--bg-card); }
+.projets-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+}
+.projet-card {
+  background: var(--bg-card2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden; position: relative;
+  transition: border-color var(--transition), transform var(--transition), box-shadow var(--transition);
+}
+.projet-card:hover {
+  border-color: var(--accent-light);
+  transform: translateY(-6px);
+  box-shadow: 0 20px 50px var(--accent-glow);
+}
+.projet-thumb {
+  height: 180px;
+  background: linear-gradient(135deg, var(--accent) 0%, #0a1f0a 100%);
+  position: relative; overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+}
+.projet-thumb-icon { font-size: 3.5rem; opacity: .6; }
+.projet-overlay {
+  position: absolute; inset: 0;
+  background: rgba(45,106,45,.88);
+  display: flex; align-items: center; justify-content: center; gap: 1rem;
+  opacity: 0;
+  transition: opacity var(--transition);
+}
+.projet-card:hover .projet-overlay { opacity: 1; }
+.projet-overlay-btn {
+  background: rgba(255,255,255,.12);
+  color: var(--text-bright); font-size: .85rem; font-weight: 600;
+  padding: .5rem 1.2rem; border-radius: 99px;
+  border: 1px solid rgba(255,255,255,.25);
+  backdrop-filter: blur(4px);
+  cursor: pointer;
+  transition: background var(--transition);
+}
+.projet-overlay-btn:hover { background: rgba(255,255,255,.25); }
+.projet-body { padding: 1.5rem; }
+.projet-tags { display: flex; gap: .5rem; flex-wrap: wrap; margin-bottom: 1rem; }
+.projet-tag {
+  font-size: .72rem; font-weight: 600;
+  color: var(--accent-light); background: rgba(76,175,80,.08);
+  border: 1px solid var(--border); border-radius: 99px;
+  padding: .2rem .7rem;
+}
+.projet-title {
+  font-family: var(--font-title); font-size: 1.1rem; font-weight: 700;
+  color: var(--text-bright); margin-bottom: .5rem;
+}
+.projet-desc { font-size: .88rem; color: var(--text-muted); line-height: 1.6; }
+
+/* ══════════════════════════════════════════════
+   CONTACT
+══════════════════════════════════════════════ */
+#contact { padding: 6rem 0; background: var(--bg-deep); }
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.6fr;
+  gap: 4rem; align-items: start;
+}
+.contact-info-item {
+  display: flex; align-items: flex-start; gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+.contact-icon {
+  width: 44px; height: 44px; border-radius: var(--radius-sm);
+  background: rgba(76,175,80,.1); border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.1rem; flex-shrink: 0;
+}
+.contact-info-label {
+  font-size: .75rem; font-weight: 700; letter-spacing: .08em;
+  text-transform: uppercase; color: var(--accent-light);
+  margin-bottom: .2rem;
+}
+.contact-info-value { font-size: .9rem; color: var(--text-muted); }
+
+.contact-form-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 2.5rem;
+}
+.form-row {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;
+  margin-bottom: 1rem;
+}
+.form-group { margin-bottom: 1rem; }
+.form-group label {
+  display: block; font-size: .8rem; font-weight: 600;
+  letter-spacing: .05em; text-transform: uppercase;
+  color: var(--text-muted); margin-bottom: .5rem;
+}
+.form-group input,
+.form-group textarea {
+  width: 100%; padding: .85rem 1rem;
+  background: var(--bg-card2); color: var(--text-bright);
+  border: 1px solid var(--border); border-radius: var(--radius-sm);
+  font-family: var(--font-body); font-size: .95rem;
+  outline: none;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+.form-group input:focus,
+.form-group textarea:focus {
+  border-color: var(--accent-light);
+  box-shadow: 0 0 0 3px rgba(76,175,80,.12);
+}
+.form-group textarea { resize: vertical; min-height: 130px; }
+
+.btn-submit {
+  width: 100%; padding: 1rem;
+  background: linear-gradient(135deg, var(--accent), var(--accent-light));
+  color: #fff; border: none; border-radius: 99px;
+  font-family: var(--font-title); font-size: 1rem; font-weight: 700;
+  cursor: pointer;
+  transition: transform var(--transition), box-shadow var(--transition), opacity var(--transition);
+  letter-spacing: .04em;
+}
+.btn-submit:hover { transform: translateY(-2px); box-shadow: 0 10px 30px var(--accent-glow); }
+.btn-submit:disabled { opacity: .6; cursor: not-allowed; }
+
+#formSuccess {
+  display: none;
+  text-align: center; padding: 2rem;
+}
+.success-icon { font-size: 3rem; margin-bottom: 1rem; }
+.success-title {
+  font-family: var(--font-title); font-size: 1.4rem; font-weight: 800;
+  color: var(--text-bright); margin-bottom: .5rem;
+}
+.success-msg { color: var(--text-muted); font-size: .95rem; }
+
+@media (max-width: 768px) {
+  .contact-grid { grid-template-columns: 1fr; }
+  .form-row { grid-template-columns: 1fr; }
+}
+
+/* ══════════════════════════════════════════════
+   FOOTER
+══════════════════════════════════════════════ */
+footer {
+  background: var(--bg-card);
+  border-top: 1px solid var(--border);
+  padding: 3rem 0 2rem;
+  text-align: center;
+}
+.footer-name {
+  font-family: var(--font-title); font-size: 1.3rem; font-weight: 800;
+  color: var(--text-bright); margin-bottom: .4rem;
+}
+.footer-tagline { font-size: .85rem; color: var(--text-muted); margin-bottom: 2rem; }
+.footer-socials {
+  display: flex; justify-content: center; flex-wrap: wrap;
+  gap: 1rem; margin-bottom: 2rem;
+}
+.social-link {
+  display: flex; align-items: center; gap: .6rem;
+  background: var(--bg-card2);
+  border: 1px solid var(--border);
+  border-radius: 99px;
+  padding: .5rem .9rem .5rem .5rem;
+  transition: border-color var(--transition), transform var(--transition), box-shadow var(--transition);
+}
+.social-link:hover {
+  border-color: var(--accent-light);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px var(--accent-glow);
+}
+.social-icon {
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid var(--border);
+}
+.social-label { font-size: .8rem; font-weight: 600; color: var(--text-muted); }
+.footer-bottom {
+  font-size: .78rem; color: var(--text-muted);
+  border-top: 1px solid var(--border); padding-top: 1.5rem; margin-top: 1rem;
+}
+.footer-bottom span { color: var(--accent-light); }
+
+/* ══════════════════════════════════════════════
+   RESPONSIVE FINAL
+══════════════════════════════════════════════ */
+@media (max-width: 480px) {
+  .container { padding: 0 1.2rem; }
+  .hero-btns { flex-direction: column; align-items: flex-start; }
+  .stats-row { flex-direction: column; }
+}
+
+  </style>
+
+  <!-- Supabase SDK — DOIT être chargé AVANT le script principal -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <!--
+  ══════════════════════════════════════════════════
+  SQL À EXÉCUTER DANS SUPABASE (copiez dans l'éditeur SQL) :
+
+  CREATE TABLE IF NOT EXISTS contact_messages (
+    id         uuid DEFAULT gen_random_uuid() PRIMARY KEY,
+    name       text NOT NULL,
+    email      text NOT NULL,
+    subject    text NOT NULL,
+    message    text NOT NULL,
+    created_at timestamptz DEFAULT now()
+  );
+
+  ALTER TABLE contact_messages ENABLE ROW LEVEL SECURITY;
+
+  CREATE POLICY "Allow public insert"
+  ON contact_messages
+  FOR INSERT
+  TO anon
+  WITH CHECK (true);
+  ══════════════════════════════════════════════════
+  -->
+</head>
+<body>
+
+  <!-- ══════════════════════════════════════════════
+       NAV — fixe avec effet blur au scroll
+  ══════════════════════════════════════════════ -->
+  <nav id="navbar">
+    <div class="nav-inner">
+      <a href="#hero" class="nav-logo">Rolias<span>.</span></a>
+      <ul class="nav-links">
+        <li><a href="#apropos">À propos</a></li>
+        <li><a href="#competences">Compétences</a></li>
+        <li><a href="#diplomes">Diplômes</a></li>
+        <li><a href="#langues">Langues</a></li>
+        <li><a href="#projets">Projets</a></li>
+        <li><a href="#contact" class="nav-cta">Contact</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Menu mobile -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#apropos"     class="mobile-nav-link">À propos</a>
+    <a href="#competences" class="mobile-nav-link">Compétences</a>
+    <a href="#diplomes"    class="mobile-nav-link">Diplômes</a>
+    <a href="#langues"     class="mobile-nav-link">Langues</a>
+    <a href="#projets"     class="mobile-nav-link">Projets</a>
+    <a href="#contact"     class="mobile-nav-link">Contact</a>
+  </div>
+
+
+  <!-- ══════════════════════════════════════════════
+       HERO — typing effect animé
+  ══════════════════════════════════════════════ -->
+  <section id="hero">
+    <div class="container">
+      <div class="hero-inner">
+        <div class="hero-tag">Bienvenue sur cette page pour mieux me connaitre qui est Rolias</div>
+        <h1 class="hero-name">Rolias <span>Ladislas</span><br>SITON</h1>
+        <div class="hero-typing-wrap">
+          <span id="typingText"></span><span class="cursor"></span>
+        </div>
+        <p class="hero-bio">
+          Là où je passe, les gens se sentent accueillis : j'ai ce don naturel de créer une chaleur qui met à l'aise.
+        </p>
+        <div class="hero-btns">
+          <a href="#contact" class="btn-primary">✉ Me contacter</a>
+          <a href="#apropos" class="btn-secondary">En savoir plus →</a>
+        </div>
+      </div>
+    </div>
+    <div class="scroll-hint">
+      <div class="scroll-hint-line"></div>
+      scroll
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════════════
+       À PROPOS — photo ronde + bio + stats
+  ══════════════════════════════════════════════ -->
+  <section id="apropos">
+    <div class="container">
+      <div class="apropos-grid">
+
+        <!-- Photo -->
+        <div class="apropos-photo-wrap reveal">
+          <img
+            src="rolias.jpg"
+            alt="Rolias Ladislas SITON"
+            class="apropos-photo"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+          />
+          <div class="apropos-photo-fallback" style="display:none;">RL</div>
+        </div>
+
+        <!-- Texte -->
+        <div class="apropos-text">
+          <div class="section-header">
+            <span class="section-tag reveal">À propos</span>
+            <h2 class="section-title reveal reveal-delay-1">Qui suis-je ?</h2>
+            <div class="section-divider"></div>
+          </div>
+
+          <p class="section-subtitle reveal reveal-delay-2">
+            Là où je passe, les gens se sentent accueillis : j'ai ce don naturel de créer une chaleur
+            qui met à l'aise. Passionné par l'ingénierie et les nouvelles technologies, je m'investis
+            avec rigueur et enthousiasme dans chaque projet.
+          </p>
+
+          <ul class="apropos-info-list reveal reveal-delay-3">
+            <li class="apropos-info-item">
+              <span class="info-label">Naissance</span>
+              <span class="info-value">14 janvier 2006 — Allada, Bénin</span>
+            </li>
+            <li class="apropos-info-item">
+              <span class="info-label">Localisation</span>
+              <span class="info-value">Abomey, Bénin</span>
+            </li>
+            <li class="apropos-info-item">
+              <span class="info-label">Email</span>
+              <span class="info-value">roliasladislas2006@gmail.com</span>
+            </li>
+            <li class="apropos-info-item">
+              <span class="info-label">Téléphone</span>
+              <span class="info-value">+229 0157706633</span>
+            </li>
+          </ul>
+
+          <!-- Stats animées -->
+          <div class="stats-row reveal reveal-delay-4">
+            <div class="stat-card">
+              <span class="stat-number" data-target="19">0</span>
+              <div class="stat-label">Ans</div>
+            </div>
+            <div class="stat-card">
+              <span class="stat-number" data-target="4">0</span>
+              <div class="stat-label">Diplômes</div>
+            </div>
+            <div class="stat-card">
+              <span class="stat-number" data-target="3">0</span>
+              <div class="stat-label">Langues</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════════════
+       COMPÉTENCES
+  ══════════════════════════════════════════════ -->
+  <section id="competences">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag reveal">Compétences</span>
+        <h2 class="section-title reveal reveal-delay-1">Ce que j'apporte</h2>
+        <div class="section-divider"></div>
+        <p class="section-subtitle reveal reveal-delay-2">Des qualités humaines et professionnelles qui font la différence.</p>
+      </div>
+      <div class="competences-grid">
+        <div class="competence-card reveal">
+          <div class="comp-icon">🤝</div>
+          <div class="comp-title">Esprit d'équipe</div>
+          <div class="comp-desc">Je crois en la force du collectif et sais m'adapter à mes collaborateurs pour atteindre les objectifs communs.</div>
+        </div>
+        <div class="competence-card reveal reveal-delay-1">
+          <div class="comp-icon">💬</div>
+          <div class="comp-title">Communication efficace</div>
+          <div class="comp-desc">Je m'exprime clairement, écoute activement et sais adapter mon message à mon interlocuteur.</div>
+        </div>
+        <div class="competence-card reveal reveal-delay-2">
+          <div class="comp-icon">🎯</div>
+          <div class="comp-title">Rigueur dans le travail</div>
+          <div class="comp-desc">Chaque détail compte. Je travaille avec méthode et précision pour livrer un résultat de qualité.</div>
+        </div>
+        <div class="competence-card reveal reveal-delay-3">
+          <div class="comp-icon">⚖️</div>
+          <div class="comp-title">Sens des responsabilités</div>
+          <div class="comp-desc">J'assume mes engagements avec sérieux et suis capable de prendre des décisions autonomes.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════════════
+       DIPLÔMES — timeline verticale
+  ══════════════════════════════════════════════ -->
+  <section id="diplomes">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag reveal">Parcours</span>
+        <h2 class="section-title reveal reveal-delay-1">Mes Diplômes</h2>
+        <div class="section-divider"></div>
+        <p class="section-subtitle reveal reveal-delay-2">Un parcours académique solide, orienté vers les sciences et l'ingénierie.</p>
+      </div>
+      <div class="timeline">
+        <div class="timeline-item reveal">
+          <div class="timeline-year">2015</div>
+          <div class="timeline-title">CEP — Certificat d'Études Primaires</div>
+          <div class="timeline-sub">Complexe Scolaire Prince de Paix · Abomey-Calavi</div>
+        </div>
+        <div class="timeline-item reveal reveal-delay-1">
+          <div class="timeline-year">2019</div>
+          <div class="timeline-title">BEPC Scientifique</div>
+          <div class="timeline-sub">Complexe Privé La Délivrance · Abomey-Calavi</div>
+        </div>
+        <div class="timeline-item reveal reveal-delay-2">
+          <div class="timeline-year">2023</div>
+          <div class="timeline-title">Baccalauréat Série C</div>
+          <div class="timeline-sub">Complexe Privé La Délivrance · Abomey-Calavi</div>
+        </div>
+        <div class="timeline-item reveal reveal-delay-3">
+          <div class="timeline-year">2023 — 2025</div>
+          <div class="timeline-title">Classes Préparatoires — Élève-Ingénieur</div>
+          <div class="timeline-sub">UNSTIM-INSPEI · Abomey</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════════════
+       LANGUES — barres de progression animées
+  ══════════════════════════════════════════════ -->
+  <section id="langues">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag reveal">Multilinguisme</span>
+        <h2 class="section-title reveal reveal-delay-1">Langues parlées</h2>
+        <div class="section-divider"></div>
+      </div>
+      <div class="langues-grid">
+        <div class="langue-card reveal" data-langue="90">
+          <div class="langue-flag">🇫🇷</div>
+          <div class="langue-head">
+            <span class="langue-name">Français</span>
+            <span class="langue-pct">90%</span>
+          </div>
+          <div class="langue-bar-bg">
+            <div class="langue-bar-fill"></div>
+          </div>
+        </div>
+        <div class="langue-card reveal reveal-delay-1" data-langue="60">
+          <div class="langue-flag">🇬🇧</div>
+          <div class="langue-head">
+            <span class="langue-name">Anglais</span>
+            <span class="langue-pct">60%</span>
+          </div>
+          <div class="langue-bar-bg">
+            <div class="langue-bar-fill"></div>
+          </div>
+        </div>
+        <div class="langue-card reveal reveal-delay-2" data-langue="90">
+          <div class="langue-flag">🇧🇯</div>
+          <div class="langue-head">
+            <span class="langue-name">Fon</span>
+            <span class="langue-pct">90%</span>
+          </div>
+          <div class="langue-bar-bg">
+            <div class="langue-bar-fill"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════════════
+       CENTRES D'INTÉRÊT
+  ══════════════════════════════════════════════ -->
+  <section id="interets">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag reveal">Passions</span>
+        <h2 class="section-title reveal reveal-delay-1">Centres d'intérêt</h2>
+        <div class="section-divider"></div>
+      </div>
+      <div class="interets-grid">
+        <div class="interet-card reveal">
+          <div class="interet-icon">🎬</div>
+          <div class="interet-label">Cinéma</div>
+        </div>
+        <div class="interet-card reveal reveal-delay-1">
+          <div class="interet-icon">⚽</div>
+          <div class="interet-label">Football</div>
+        </div>
+        <div class="interet-card reveal reveal-delay-2">
+          <div class="interet-icon">🎮</div>
+          <div class="interet-label">Jeux-vidéos</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════════════
+       PROJETS — grille 3 cartes + overlay vert au hover
+  ══════════════════════════════════════════════ -->
+  <section id="projets">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag reveal">Portfolio</span>
+        <h2 class="section-title reveal reveal-delay-1">Mes Projets</h2>
+        <div class="section-divider"></div>
+        <p class="section-subtitle reveal reveal-delay-2">Des réalisations concrètes qui reflètent mes compétences et ma passion.</p>
+      </div>
+      <div class="projets-grid">
+        <div class="projet-card reveal">
+          <div class="projet-thumb">
+            <span class="projet-thumb-icon">🌐</span>
+            <div class="projet-overlay">
+              <span class="projet-overlay-btn">Voir le projet</span>
+            </div>
+          </div>
+          <div class="projet-body">
+            <div class="projet-tags">
+              <span class="projet-tag">HTML</span>
+              <span class="projet-tag">CSS</span>
+              <span class="projet-tag">JavaScript</span>
+            </div>
+            <div class="projet-title">Site Portfolio Personnel</div>
+            <div class="projet-desc">Ce site portfolio conçu pour présenter mon parcours, mes compétences et mes réalisations de manière moderne et interactive.</div>
+          </div>
+        </div>
+        <div class="projet-card reveal reveal-delay-1">
+          <div class="projet-thumb">
+            <span class="projet-thumb-icon">📐</span>
+            <div class="projet-overlay">
+              <span class="projet-overlay-btn">Voir le projet</span>
+            </div>
+          </div>
+          <div class="projet-body">
+            <div class="projet-tags">
+              <span class="projet-tag">Mécanique</span>
+              <span class="projet-tag">Ingénierie</span>
+            </div>
+            <div class="projet-title">Projet de Structures</div>
+            <div class="projet-desc">Étude et dimensionnement de structures dans le cadre de mes classes préparatoires en ingénierie à l'UNSTIM-INSPEI.</div>
+          </div>
+        </div>
+        <div class="projet-card reveal reveal-delay-2">
+          <div class="projet-thumb">
+            <span class="projet-thumb-icon">🔬</span>
+            <div class="projet-overlay">
+              <span class="projet-overlay-btn">Voir le projet</span>
+            </div>
+          </div>
+          <div class="projet-body">
+            <div class="projet-tags">
+              <span class="projet-tag">Mathématiques</span>
+              <span class="projet-tag">Physique</span>
+            </div>
+            <div class="projet-title">Recherche Scientifique</div>
+            <div class="projet-desc">Travaux de recherche et résolution de problèmes complexes dans le cadre du programme de classes préparatoires.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════════════
+       CONTACT — formulaire connecté à Supabase
+  ══════════════════════════════════════════════ -->
+  <section id="contact">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag reveal">Contact</span>
+        <h2 class="section-title reveal reveal-delay-1">Parlons ensemble</h2>
+        <div class="section-divider"></div>
+        <p class="section-subtitle reveal reveal-delay-2">Vous avez un projet ou souhaitez me joindre ? Envoyez-moi un message !</p>
+      </div>
+      <div class="contact-grid">
+
+        <!-- Informations -->
+        <div class="reveal">
+          <div class="contact-info-item">
+            <div class="contact-icon">📍</div>
+            <div>
+              <div class="contact-info-label">Localisation</div>
+              <div class="contact-info-value">Abomey, Bénin</div>
+            </div>
+          </div>
+          <div class="contact-info-item">
+            <div class="contact-icon">✉️</div>
+            <div>
+              <div class="contact-info-label">Email</div>
+              <div class="contact-info-value">roliasladislas2006@gmail.com</div>
+            </div>
+          </div>
+          <div class="contact-info-item">
+            <div class="contact-icon">📞</div>
+            <div>
+              <div class="contact-info-label">Téléphone & WhatsApp</div>
+              <div class="contact-info-value">+229 0157706633</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Formulaire Supabase -->
+        <div class="contact-form-card reveal reveal-delay-1">
+          <form id="contactForm">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="name">Nom complet</label>
+                <input type="text" id="name" placeholder="Votre nom" required />
+              </div>
+              <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" placeholder="email@exemple.com" required />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="subject">Sujet</label>
+              <input type="text" id="subject" placeholder="Objet de votre message" required />
+            </div>
+            <div class="form-group">
+              <label for="message">Message</label>
+              <textarea id="message" placeholder="Votre message ici..." required></textarea>
+            </div>
+            <button type="submit" class="btn-submit" id="submitBtn">Envoyer le message ✉</button>
+
+            <!-- Succès — DANS le form, form lui-même jamais caché -->
+            <div id="formSuccess">
+              <div class="success-icon">✅</div>
+              <div class="success-title">Message envoyé !</div>
+              <div class="success-msg">Merci de m'avoir contacté. Je vous répondrai dans les meilleurs délais.</div>
+            </div>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════════════
+       FOOTER — icônes sociales rondes + année dynamique
+  ══════════════════════════════════════════════ -->
+  <footer>
+    <div class="container">
+      <div class="footer-name">Rolias Ladislas SITON</div>
+      <div class="footer-tagline">Élève-Ingénieur · Abomey, Bénin</div>
+
+      <div class="footer-socials">
+        <!-- Instagram -->
+        <a href="https://www.instagram.com/rolias_ladislas?igsh=czl4NGNtYzgxMWVm&utm_source=qr"
+           target="_blank" rel="noopener" class="social-link">
+          <img src="insta.jpg" alt="Instagram" class="social-icon" />
+          <span class="social-label">Instagram</span>
+        </a>
+        <!-- Threads -->
+        <a href="https://www.threads.com/@rolias_ladislas?invite=0"
+           target="_blank" rel="noopener" class="social-link">
+          <img src="threads.jpg" alt="Threads" class="social-icon" />
+          <span class="social-label">Threads</span>
+        </a>
+        <!-- Facebook -->
+        <a href="https://www.facebook.com/search/top?q=Rolias%20Ladislas"
+           target="_blank" rel="noopener" class="social-link">
+          <img src="facebook.jpg" alt="Facebook" class="social-icon" />
+          <span class="social-label">Facebook</span>
+        </a>
+        <!-- WhatsApp -->
+        <a href="https://wa.me/22901577006633"
+           target="_blank" rel="noopener" class="social-link">
+          <img src="whatsapp.jpg" alt="WhatsApp" class="social-icon" />
+          <span class="social-label">WhatsApp</span>
+        </a>
+        <!-- TikTok -->
+        <a href="https://www.tiktok.com/@rolias8?_r=1&_t=ZS-94kJKme1lcg"
+           target="_blank" rel="noopener" class="social-link">
+          <img src="tiktok.jpg" alt="TikTok" class="social-icon" />
+          <span class="social-label">TikTok</span>
+        </a>
+        <!-- Snapchat -->
+        <a href="https://snapchat.com/t/AeE5JsdP"
+           target="_blank" rel="noopener" class="social-link">
+          <img src="snap.jpg" alt="Snapchat" class="social-icon" />
+          <span class="social-label">Snapchat</span>
+        </a>
+        <!-- Téléphone -->
+        <a href="tel:+22901577006633" class="social-link">
+          <img src="tel.jpg" alt="Téléphone" class="social-icon" />
+          <span class="social-label">+229 0157706633</span>
+        </a>
+      </div>
+
+      <div class="footer-bottom">
+        © <span id="year"></span> <span>Rolias Ladislas SITON</span> — Tous droits réservés.
+        Conçu avec ❤️ au Bénin.
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- ══════════════════════════════════════════════
+       JAVASCRIPT PRINCIPAL
+       (Supabase SDK déjà chargé dans le <head>)
+  ══════════════════════════════════════════════ -->
+  <script>
+    /* ── CONFIG SUPABASE ─────────────────────────────
+       Remplacez ces deux valeurs par les vôtres :
+       https://app.supabase.com → Settings → API
+    ─────────────────────────────────────────────── */
+    const SUPABASE_URL  = 'https://VOTRE_URL.supabase.co';
+    const SUPABASE_ANON = 'VOTRE_CLE_ANON_PUBLIQUE';
+
+    const { createClient } = supabase;
+    const db = createClient(SUPABASE_URL, SUPABASE_ANON);
+
+    /* ── ANNÉE DYNAMIQUE ──────────────────────────── */
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    /* ── NAV SCROLL BLUR ──────────────────────────── */
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 40);
+    }, { passive: true });
+
+    /* ── HAMBURGER MENU ───────────────────────────── */
+    const hamburger  = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('open');
+      mobileMenu.classList.toggle('open');
+    });
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', () => {
+        hamburger.classList.remove('open');
+        mobileMenu.classList.remove('open');
+      });
+    });
+
+    /* ── TYPING EFFECT ────────────────────────────── */
+    const phrases = [
+      'Élève-Ingénieur',
+      'Passionné de technologie',
+      'Esprit d\'équipe',
+      'Futur Ingénieur béninois'
+    ];
+    let pIdx = 0, cIdx = 0, deleting = false;
+    const typingEl = document.getElementById('typingText');
+
+    function typeLoop() {
+      const current = phrases[pIdx];
+      if (!deleting) {
+        typingEl.textContent = current.slice(0, ++cIdx);
+        if (cIdx === current.length) {
+          deleting = true;
+          setTimeout(typeLoop, 2000);
+          return;
+        }
+      } else {
+        typingEl.textContent = current.slice(0, --cIdx);
+        if (cIdx === 0) {
+          deleting = false;
+          pIdx = (pIdx + 1) % phrases.length;
+        }
+      }
+      setTimeout(typeLoop, deleting ? 60 : 110);
+    }
+    typeLoop();
+
+    /* ── INTERSECTION OBSERVER ────────────────────── */
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+
+        /* Animations reveal */
+        if (entry.target.classList.contains('reveal')) {
+          entry.target.classList.add('visible');
+        }
+        /* Barres de langues */
+        if (entry.target.classList.contains('langue-card')) {
+          const pct = entry.target.dataset.langue;
+          const bar = entry.target.querySelector('.langue-bar-fill');
+          if (bar) bar.style.width = pct + '%';
+        }
+        /* Compteurs stats */
+        if (entry.target.classList.contains('stat-number')) {
+          animateCounter(entry.target);
+        }
+
+        observer.unobserve(entry.target);
+      });
+    }, { threshold: 0.2 });
+
+    document.querySelectorAll('.reveal, .langue-card, .stat-number').forEach(el => {
+      observer.observe(el);
+    });
+
+    /* ── COMPTEUR ANIMÉ ───────────────────────────── */
+    function animateCounter(el) {
+      const target = +el.dataset.target;
+      const duration = 1400;
+      const step = Math.ceil(duration / target);
+      let current = 0;
+      const timer = setInterval(() => {
+        current++;
+        el.textContent = current;
+        if (current >= target) clearInterval(timer);
+      }, step);
+    }
+
+    /* ── FORMULAIRE SUPABASE ──────────────────────── */
+    const contactForm = document.getElementById('contactForm');
+    const submitBtn   = document.getElementById('submitBtn');
+
+    contactForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const name    = document.getElementById('name').value.trim();
+      const email   = document.getElementById('email').value.trim();
+      const subject = document.getElementById('subject').value.trim();
+      const message = document.getElementById('message').value.trim();
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Envoi en cours...';
+
+      const { error } = await db.from('contact_messages').insert([{ name, email, subject, message }]);
+
+      if (error) {
+        alert('Erreur : ' + error.message);
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Envoyer le message ✉';
+        return;
+      }
+
+      /* Succès : masquer les champs SANS cacher le <form> */
+      document.querySelectorAll('.form-group, .form-row, .btn-submit')
+              .forEach(el => el.style.display = 'none');
+
+      const successDiv = document.getElementById('formSuccess');
+      successDiv.style.display = 'block';
+      successDiv.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+  </script>
+
+</body>
+</html>
